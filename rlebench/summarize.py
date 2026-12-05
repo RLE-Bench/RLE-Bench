@@ -178,7 +178,7 @@ def _status(result: dict, trials: list[dict]) -> str:
             return "failed"
         if total and completed < total and progress:
             return "incomplete"
-        if not progress and any(t.get("exception_info") for t in trials):
+        if not progress and any(_trial_status(t)[0] == "failed" for t in trials):
             return "failed"
         return "completed"
     if progress.get("n_running_trials"):
@@ -188,8 +188,8 @@ def _status(result: dict, trials: list[dict]) -> str:
     if result.get("started_at"):
         return "running"
     if trials:
-        if all(t.get("finished_at") or t.get("exception_info") for t in trials):
-            if any(t.get("exception_info") for t in trials):
+        if all(t.get("finished_at") or _trial_status(t)[0] == "failed" for t in trials):
+            if any(_trial_status(t)[0] == "failed" for t in trials):
                 return "failed"
             return "completed" if len(trials) >= total else "incomplete"
         if any(t.get("started_at") for t in trials):
