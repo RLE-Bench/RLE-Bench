@@ -61,6 +61,7 @@ tasks/task09/harness/assets/gello_codesign/*/meshes/
 # Maintainer-local design records and specs; excluded from public checkouts.
 /docs/*
 !/docs/self-hosted-models.md
+!/docs/trial-export.md
 tasks/*/docs/
 
 tmp/

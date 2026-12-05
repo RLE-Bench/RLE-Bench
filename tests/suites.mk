@@ -4,7 +4,7 @@
 TASK_IDS := task01 task02 task03 task04 task05 task06 rgb-only rgb-depth rgb-depth-model-training method-agnostic task07 task08 task09
 
 HOST_TESTS := tests/test_task_images.py tests/test_rlebench_argv.py tests/test_rlebench_lint.py \
-	tests/test_rlebench_summarize.py tests/test_antigravity_agents.py \
+	tests/test_rlebench_summarize.py tests/test_rlebench_export.py tests/test_antigravity_agents.py \
 	tests/test_camera_intrinsics.py tests/test_core_media.py tests/test_rlebench_view.py
 
 TASK_TESTS_task01 := tests/runtime
