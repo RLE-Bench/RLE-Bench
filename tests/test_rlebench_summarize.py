@@ -377,3 +377,31 @@ def test_verified_step_error_can_recover(tmp_path, top_error):
     record = scan(tmp_path)[0]["extra"]["trials"][0]
     assert record["status"] == ("failed" if top_error else "completed")
     assert record["error"] == ("CleanupError" if top_error else None)
+
+
+@pytest.mark.parametrize("job_finished", [False, True])
+@pytest.mark.parametrize("trial_finished", [False, True])
+def test_job_fallback_reports_unverified_step_failure(tmp_path, job_finished, trial_finished):
+    path = job(tmp_path, "run", finished=job_finished)
+    if not job_finished:
+        write(path / "result.json", {"n_total_trials": 1})
+    trial(path, "trial", started_at="start", finished_at="done" if trial_finished else None,
+          step_results=[{"step_name": "evaluate", "verifier_result": None,
+                         "exception_info": {"exception_type": "VerifierTimeoutError"}}])
+    row = scan(tmp_path)[0]
+    assert row["extra"]["trials"][0]["status"] == "failed"
+    assert row["status"] == "failed"
+
+
+@pytest.mark.parametrize("job_finished", [False, True])
+def test_job_fallback_ignores_recovered_step_error(tmp_path, job_finished):
+    path = job(tmp_path, "run", finished=job_finished)
+    if not job_finished:
+        write(path / "result.json", {"n_total_trials": 1})
+    trial(path, "trial", finished_at="done", step_results=[
+        {"step_name": "develop", "exception_info": {"exception_type": "AgentTimeoutError"},
+         "verifier_result": {"rewards": {"reward": 0.4}}},
+    ])
+    row = scan(tmp_path)[0]
+    assert row["extra"]["trials"][0]["status"] == "completed"
+    assert row["status"] == "completed"
