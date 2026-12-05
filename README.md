@@ -135,6 +135,8 @@ rlebench view jobs
 `summarize` writes `summary.json` and `report.md` with run statuses, rewards,
 and reported costs, grouped by task and agent/model. `view` opens a browser
 interface for exploring trajectories, verifier results, and recorded media.
+For a portable, privacy-conscious snapshot of one trial, see
+[trial export](docs/trial-export.md).
 
 ## 🗂️ Repository structure
 

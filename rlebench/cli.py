@@ -165,6 +165,12 @@ def cmd_summarize(args: argparse.Namespace) -> int:
     return summarize(Path(args.folder))
 
 
+def cmd_export_trial(args: argparse.Namespace) -> int:
+    from .export import run
+
+    return run(Path(args.trial), args.hash_file)
+
+
 def cmd_view(args: argparse.Namespace) -> int:
     from .view.server import parse_ports, serve
 
@@ -257,6 +263,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("summarize", help="job statuses, scores, costs and group/agent/model statistics; writes summary.json and report.md")
     p.add_argument("folder", nargs="?", default="jobs", help="jobs directory, one job, or saved summary.json (default: jobs)")
     p.set_defaults(fn=cmd_summarize)
+
+    p = sub.add_parser("export-trial", help="export recorded trial evidence as JSON to stdout")
+    p.add_argument("trial", help="Harbor trial directory")
+    p.add_argument("--hash-file", action="append", default=[], metavar="PATH",
+                   help="hash a file relative to the trial (repeatable; no symlinks)")
+    p.set_defaults(fn=cmd_export_trial)
 
     p = sub.add_parser("view", help="browse a jobs tree in the browser: rewards, trajectories, verifier media")
     p.add_argument("folder", nargs="?", default="jobs", help="a jobs directory or one job (default: jobs)")
